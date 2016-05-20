@@ -3,6 +3,7 @@ Welcome to the openvr-notifications wiki! The latest documentation will be organ
 Please be patient as documentation is still under development...
 
 ### Pages
- * API
+ * REST API
+ * WebSocket API
  * Payloads
  * Project Architecture
