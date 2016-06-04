@@ -5,5 +5,5 @@ Please be patient as documentation is still under development...
 ### Pages
  * REST API
  * WebSocket API
- * Payloads
+ * [Payloads](https://github.com/ThomasGaubert/openvr-notifications/wiki/Payloads)
  * Project Architecture
