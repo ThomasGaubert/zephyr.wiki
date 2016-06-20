@@ -1,9 +1,9 @@
-Welcome to the openvr-notifications wiki! The latest documentation will be organized here.
+Welcome to the Zephyr wiki! The latest documentation will be organized here.
 
 Please be patient as documentation is still under development...
 
 ### Pages
- * REST API
- * WebSocket API
- * [Payloads](https://github.com/ThomasGaubert/openvr-notifications/wiki/Payloads)
- * Project Architecture
+ * [REST API](https://github.com/ThomasGaubert/zephyr/wiki/REST-API)
+ * [WebSocket API](https://github.com/ThomasGaubert/zephyr/wiki/WebSocket-API)
+ * [Payloads](https://github.com/ThomasGaubert/zephyr/wiki/Payloads)
+ * [Project Architecture](https://github.com/ThomasGaubert/zephyr/wiki/Project-Architecture)
