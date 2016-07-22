@@ -8,6 +8,8 @@ Payloads are bundles of content that are used throughout the project, including 
  * Metadata - information about payload type, version, etc.
  * Payload - information being transferred as part of the payload
 
+The payloads described here are those which apply to either the public REST or WebSocket APIs. Additional endpoints and their associated payloads are used internally, but use of these is at your own risk as they may change independently of the public API.
+
 ## Metadata
 Metadata content is consistent between all payload types, ensuring that each component of the system can verify the payload.
 
