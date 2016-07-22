@@ -49,8 +49,34 @@ Used to transmit notification information.
 #### Notification
 Used to display a new notification.
 
+```
+payload: {
+    id: 0,                                    // Unique ID, to be used when sending Notification response
+    title: 'Test Notification',               // Notification title
+    text: 'This is a test notification.',     // Notification text
+    device: 'Zephyr Desktop Client'           // Source sending the notification (not currently displayed) 
+}
+```
+
 #### Notification response
 Used alert client sending notification if notification was shown successfully.
+
+**Note:** Notification response will always report successful. This behavior will change in a future release.
+
+```
+payload: {
+    result: true,                // True if notification was successfully displayed
+    resultCode: 0,               // Result code (documented below)
+    resultMessage: 'Success',    // Result message
+    id: n.payload.id             // ID of relevant notification (as set when sending the notification)
+}
+```
+
+#### Result codes
+
+**Note:** Notification response will always report successful. This behavior will change in a future release and additional result codes will be added.
+
+* 0 - Success
 
 ### Devices
 Used to update clients about currently connected devices.
