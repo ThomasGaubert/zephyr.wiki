@@ -84,6 +84,11 @@ Used to update clients about currently connected devices.
 #### Device added
 Used to indicate when a device has connected to the server.
 
+```
+payload: {
+    name: b.metadata.from   // Name of device
+}
+
 #### Clear devices
 Used to indicate when a device has disconnected and any lists of currently connected devices need to be rebuilt (using a ping broadcast).
 
