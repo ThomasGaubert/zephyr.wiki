@@ -27,10 +27,10 @@ Used to transmit version information.
 
 ```
 payload: {
-    name: 'Zephyr Server',                // App name
-    version: '1.0.0',                     // App version
-    versionCode: 1,                       // App version code
-    versions: [                           // Additional custom versions (in this case, for the desktop client)
+    name: 'Zephyr Server',   // App name
+    version: '1.0.0',        // App version
+    versionCode: 1,          // App version code
+    versions: [              // Additional custom versions (in this case, for the desktop client)
         {
             name: 'platform',
             value: process.platform
@@ -51,10 +51,10 @@ Used to display a new notification.
 
 ```
 payload: {
-    id: 0,                                    // Unique ID, to be used when sending Notification response
-    title: 'Test Notification',               // Notification title
-    text: 'This is a test notification.',     // Notification text
-    device: 'Zephyr Desktop Client'           // Source sending the notification (not currently displayed) 
+    id: 0,                                  // Unique ID, to be used when sending Notification response
+    title: 'Test Notification',             // Notification title
+    text: 'This is a test notification.',   // Notification text
+    device: 'Zephyr Desktop Client'         // Source sending the notification (not currently displayed) 
 }
 ```
 
@@ -65,10 +65,10 @@ Used alert client sending notification if notification was shown successfully.
 
 ```
 payload: {
-    result: true,                // True if notification was successfully displayed
-    resultCode: 0,               // Result code (documented below)
-    resultMessage: 'Success',    // Result message
-    id: n.payload.id             // ID of relevant notification (as set when sending the notification)
+    result: true,               // True if notification was successfully displayed
+    resultCode: 0,              // Result code (documented below)
+    resultMessage: 'Success',   // Result message
+    id: n.payload.id            // ID of relevant notification (as set when sending the notification)
 }
 ```
 
@@ -87,17 +87,40 @@ Used to indicate when a device has connected to the server.
 #### Clear devices
 Used to indicate when a device has disconnected and any lists of currently connected devices need to be rebuilt (using a ping broadcast).
 
+```
+payload: { }   // Empty payload body
+```
+
 ### Broadcast
 Broadcasts are used for quick messages intended for all clients.
 
 #### Shutdown
 Used to indicate that the server is shutting down.
 
+```
+payload: { }   // Empty payload body
+```
+
 #### Overlay not running
 Used to indicate that the OpenVR overlay isn't running.
+
+```
+payload: {
+    message: 'Overlay is no longer running.',   // Error message
+    error: error                                // Error object as reported by desktop client
+}
+```
 
 #### Ping
 Used to request a pong response to see which clients are currently connected to the server.
 
+```
+payload: { }   // Empty payload body
+```
+
 #### Pong
 Used in response to a ping.
+
+```
+payload: { }   // Empty payload body
+```
