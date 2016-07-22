@@ -10,6 +10,7 @@ Payloads are bundles of content that are used throughout the project, including 
 
 ## Metadata
 Metadata content is consistent between all payload types, ensuring that each component of the system can verify the payload.
+
 ```
 metadata: {
     version: 1,        // Payload schema version
@@ -18,6 +19,7 @@ metadata: {
     to: 'client'       // Payload destination
 }
 ```
+
 The `version` and `type` fields are determined by the payload's JSON `payload` object following the metadata (described below). The `from` field value is determined by the sender (it should choose a constant ID). The `to` field value is generally less important and is primarily used when responding to another payload (by using the `from` field of that payload). In other cases, it's okay for the `to` field to be an empty String.
 
 ## Payload types
@@ -88,6 +90,7 @@ Used to indicate when a device has connected to the server.
 payload: {
     name: b.metadata.from   // Name of device
 }
+```
 
 #### Clear devices
 Used to indicate when a device has disconnected and any lists of currently connected devices need to be rebuilt (using a ping broadcast).
