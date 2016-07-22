@@ -1,3 +1,7 @@
+**API Version:** 1
+
+***
+
 ## Overview
 Payloads are bundles of content that are used throughout the project, including in the REST and WebSocket APIs. Payloads are always represented as JSON objects (though note that payloads are transmitted as Strings via the APIs). All payloads are made up of the following components:
 
@@ -20,6 +24,24 @@ The `version` and `type` fields are determined by the payload's JSON `payload` o
 
 ### Version
 Used to transmit version information.
+
+```
+payload: {
+    name: 'Zephyr Server',                // App name
+    version: '1.0.0',                     // App version
+    versionCode: 1,                       // App version code
+    versions: [                           // Additional custom versions (in this case, for the desktop client)
+        {
+            name: 'platform',
+            value: process.platform
+        },
+        {
+            name: 'node',
+            value: process.version
+        }
+    ]
+}
+```
 
 ### Notifications
 Used to transmit notification information.
