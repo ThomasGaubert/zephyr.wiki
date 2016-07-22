@@ -24,7 +24,9 @@ The `version` and `type` fields are determined by the payload's JSON `payload` o
 
 ## Payload types
 
-### Version
+The value denoted in parentheses indicates the `type` field contained within the `metadata` object as described above.
+
+### Version (version)
 Used to transmit version information.
 
 ```
@@ -48,7 +50,7 @@ payload: {
 ### Notifications
 Used to transmit notification information.
 
-#### Notification
+#### Notification (notification)
 Used to display a new notification.
 
 ```
@@ -60,7 +62,7 @@ payload: {
 }
 ```
 
-#### Notification response
+#### Notification response (notification-response)
 Used alert client sending notification if notification was shown successfully.
 
 **Note:** Notification response will always report successful. This behavior will change in a future release.
@@ -83,7 +85,7 @@ payload: {
 ### Devices
 Used to update clients about currently connected devices.
 
-#### Device added
+#### Device added (devices-add)
 Used to indicate when a device has connected to the server.
 
 ```
@@ -92,7 +94,7 @@ payload: {
 }
 ```
 
-#### Clear devices
+#### Clear devices (devices-clear)
 Used to indicate when a device has disconnected and any lists of currently connected devices need to be rebuilt (using a ping broadcast).
 
 ```
@@ -102,14 +104,14 @@ payload: { }   // Empty payload body
 ### Broadcast
 Broadcasts are used for quick messages intended for all clients.
 
-#### Shutdown
+#### Shutdown (broadcast-shutdown)
 Used to indicate that the server is shutting down.
 
 ```
 payload: { }   // Empty payload body
 ```
 
-#### Overlay not running
+#### Overlay not running (broadcast-overlay-not-running)
 Used to indicate that the OpenVR overlay isn't running.
 
 ```
@@ -119,14 +121,14 @@ payload: {
 }
 ```
 
-#### Ping
+#### Ping (broadcast-ping)
 Used to request a pong response to see which clients are currently connected to the server.
 
 ```
 payload: { }   // Empty payload body
 ```
 
-#### Pong
+#### Pong (broadcast-pong)
 Used in response to a ping.
 
 ```
