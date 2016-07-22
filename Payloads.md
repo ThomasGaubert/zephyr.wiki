@@ -1,5 +1,5 @@
 ## Overview
-Payloads are bundles of content that are used throughout the project, including in the REST and WebSocket APIs. Payloads are always represented as JSON objects (though note that payloads may be transmitted as Strings via the APIs). All payloads are made up of the following components:
+Payloads are bundles of content that are used throughout the project, including in the REST and WebSocket APIs. Payloads are always represented as JSON objects (though note that payloads are transmitted as Strings via the APIs). All payloads are made up of the following components:
 
  * Metadata - information about payload type, version, etc.
  * Payload - information being transferred as part of the payload
