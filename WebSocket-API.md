@@ -18,7 +18,9 @@ Payload types may have different behavior depending if the payload is being sent
 
 #### Version info
 
->Payload type: [version](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#version-version)
+> **Payload type:** [version](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#version-version)
+
+> **Visibility:** public (sending), private (receiving)
 
 Used to transmit version information.
 
@@ -76,7 +78,9 @@ payload: {
 
 #### Display notification
 
->Payload type: [notification](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-notification)
+> **Payload type:** [notification](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-notification)
+
+> **Visibility:** public
 
 Used to display a notification.
 
@@ -120,11 +124,13 @@ payload: {
 
 #### Confirming notification creation
 
->Payload type: [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response)
+> **Payload type:** [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response)
+
+> **Visibility:** private
 
 Used to inform a client which created a notification of the respective notification's status.
 
-Note: Notification response will always report successful. This behavior will change in a future release. Refer to the [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response) payload for more information.
+**Note:** Notification response will always report successful. This behavior will change in a future release. Refer to the [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response) payload for more information.
 
 ##### Sending
 Sending this payload is not supported and will not result in any action from the server.
