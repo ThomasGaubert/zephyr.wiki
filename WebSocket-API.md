@@ -219,3 +219,101 @@ metadata: {
 },
 payload: { }
 ```
+
+### Broadcast (broadcast)
+
+#### Shutdown
+
+> **Payload type:** [broadcast-shutdown](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#shutdown-broadcast-shutdown)
+
+> **Response visibility:** public
+
+Used to indicate that the server is shutting down.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload immediately before shutting down.
+
+```
+metadata: {
+    version: 1,
+    type: 'version',
+    from: 'server',
+    to: 'client'
+},
+payload: { }
+```
+
+#### Overlay not running
+
+> **Payload type:** [broadcast-overlay-not-running](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#overlay-not-running-broadcast-overlay-not-running)
+
+> **Response visibility:** public
+
+Used to indicate that the OpenVR overlay isn't running.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload when the OpenVR overlay fails to launch or dies unexpectedly.
+
+```
+metadata: {
+    version: 1,
+    type: 'version',
+    from: 'server',
+    to: ''
+},
+payload: { }
+```
+
+#### Ping
+
+> **Payload type:** [broadcast-ping](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#ping-broadcast-ping)
+
+> **Response visibility:** public
+
+Used to request a pong response to see which clients are currently connected to the server.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload when a client disconnects or if a client sends a `version` payload. A client which receives this message should send a `broadcast-pong` payload.
+
+```
+metadata: {
+    version: 1,
+    type: 'broadcast-ping',
+    from: 'server',
+    to: ''
+},
+payload: { }
+```
+
+#### Ping
+
+> **Payload type:** [broadcast-ping](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#ping-broadcast-ping)
+
+> **Response visibility:** not applicable
+
+Used to request a pong response to see which clients are currently connected to the server.
+
+##### Sending
+This payload should be sent to the server in response to a `broadcast-ping` payload.
+
+```
+metadata: {
+    version: 1,
+    type: 'broadcast-pong',
+    from: 'client',
+    to: ''
+},
+payload: { }
+```
+
+##### Receiving
+The server will not send this payload, so there is no need to handle such a case.
