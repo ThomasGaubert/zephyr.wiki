@@ -156,9 +156,9 @@ The server will send this payload after a notification was sent to the server by
 ```
 metadata: {
     version: 1,
-    type: 'notification',
-    from: 'client',
-    to: ''
+    type: 'notification-response',
+    from: 'server',
+    to: 'client'
 },
 payload: {
     result: true,
@@ -187,9 +187,9 @@ The server will send this payload after a device connects to the server by respo
 ```
 metadata: {
     version: 1,
-    type: 'version',
+    type: 'devices-add',
     from: 'server',
-    to: 'client'
+    to: ''
 },
 payload: {
     name: b.metadata.from
@@ -213,9 +213,9 @@ The server will send this payload after a device disconnects from the server. Th
 ```
 metadata: {
     version: 1,
-    type: 'version',
+    type: 'devices-clear',
     from: 'server',
-    to: 'client'
+    to: ''
 },
 payload: { }
 ```
@@ -239,9 +239,9 @@ The server will send this payload immediately before shutting down.
 ```
 metadata: {
     version: 1,
-    type: 'version',
+    type: 'broadcast-shutdown',
     from: 'server',
-    to: 'client'
+    to: ''
 },
 payload: { }
 ```
@@ -263,11 +263,14 @@ The server will send this payload when the OpenVR overlay fails to launch or die
 ```
 metadata: {
     version: 1,
-    type: 'version',
+    type: 'broadcast-overlay-not-running',
     from: 'server',
     to: ''
 },
-payload: { }
+payload: {
+    message: 'Overlay is no longer running.',
+    error: error
+}
 ```
 
 #### Ping
