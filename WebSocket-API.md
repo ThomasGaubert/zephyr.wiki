@@ -33,6 +33,8 @@ Below are the events and payload types covered by the public API. Additional eve
 
 ### Version (version)
 
+These events relate to version information of the server and clients.
+
 #### Version info
 
 > **Payload type:** [version](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#version-version)
@@ -92,6 +94,8 @@ payload: {
 ```
 
 ### Notifications (notification)
+
+These events relate to notifications.
 
 #### Display notification
 
@@ -172,6 +176,8 @@ payload: {
 
 ### Devices (devices)
 
+These events relate to information regarding devices currently connected to the server.
+
 #### Add device
 
 > **Payload type:** [devices-add](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#device-added-devices-add)
@@ -184,7 +190,7 @@ Used to notify clients of a connected device.
 Sending this payload is not supported and will not result in any action from the server.
 
 ##### Receiving
-The server will send this payload after a device connects to the server by responding to a ping broadcast.
+The server will send this payload after a device connects to the server by responding to a ping broadcast (`broadcast-ping`).
 
 ```
 metadata: {
@@ -223,6 +229,8 @@ payload: { }
 ```
 
 ### Broadcast (broadcast)
+
+These events are intended for all clients.
 
 #### Shutdown
 
@@ -308,7 +316,9 @@ payload: { }
 Used to request a pong response to see which clients are currently connected to the server.
 
 ##### Sending
-This payload should be sent to the server in response to a `broadcast-ping` payload.
+This payload should be sent to the server in response to a `broadcast-ping` payload. 
+
+**Note:** Sending this payload to the server will result in the server sending the `to` field within the `metadata` object to all clients as part of a `devices-add` payload. This results in your client to show up as a connected device.
 
 ```
 metadata: {
