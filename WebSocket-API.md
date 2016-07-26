@@ -167,3 +167,55 @@ payload: {
     id: 0
 }
 ```
+
+### Devices (devices)
+
+#### Add device
+
+> **Payload type:** [devices-add](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#device-added-devices-add)
+
+> **Response visibility:** public
+
+Used to notify clients of a connected device.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload after a device connects to the server by responding to a ping broadcast.
+
+```
+metadata: {
+    version: 1,
+    type: 'version',
+    from: 'server',
+    to: 'client'
+},
+payload: {
+    name: b.metadata.from
+}
+```
+
+#### Clear devices
+
+> **Payload type:** [devices-clear](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#clear-devices-devices-clear)
+
+> **Response visibility:** public
+
+Used to notify clients to clear their local list of currently connected devices.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload after a device disconnects from the server. The server will then send out a ping broadcast and any subsequent `devices-add` payloads.
+
+```
+metadata: {
+    version: 1,
+    type: 'version',
+    from: 'server',
+    to: 'client'
+},
+payload: { }
+```
