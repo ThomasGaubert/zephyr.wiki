@@ -16,6 +16,8 @@ Zephyr's components are broken up into Socket.IO events (the name of the event i
 
 Payload types may have different behavior depending if the payload is being sent to or received from the server. Refer to the [Payloads](https://github.com/ThomasGaubert/zephyr/wiki/Payloads) wiki page for full documentation on a payload's fields.
 
+Payloads are sent as Strings at all times.
+
 ### Visibility
 
 Payload responses from the server may be either public or private. 
