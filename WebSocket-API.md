@@ -14,7 +14,7 @@ Requests are made over port `3753` on `localhost` or the IP address reported in 
 
 Zephyr's components are broken up into Socket.IO events (the name of the event is denoted in parentheses). Each event may have several payload types, as outlined below.
 
-Payload types may have different behavior depending if the payload is being sent to or received from the server.
+Payload types may have different behavior depending if the payload is being sent to or received from the server. Refer to the [Payloads](https://github.com/ThomasGaubert/zephyr/wiki/Payloads) wiki page for full documentation on a payload's fields.
 
 ### Visibility
 
