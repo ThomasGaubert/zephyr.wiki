@@ -117,3 +117,32 @@ payload: {
     device: 'Zephyr Client'
 }
 ```
+
+#### Confirming notification creation
+
+>Payload type: [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response)
+
+Used to inform a client which created a notification of the respective notification's status.
+
+Note: Notification response will always report successful. This behavior will change in a future release. Refer to the [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response) payload for more information.
+
+##### Sending
+Sending this payload is not supported and will not result in any action from the server.
+
+##### Receiving
+The server will send this payload after a notification was sent to the server by the client.
+
+```
+metadata: {
+    version: 1,
+    type: 'notification',
+    from: 'client',
+    to: ''
+},
+payload: {
+    result: true,
+    resultCode: 0,
+    resultMessage: 'Success',
+    id: 0
+}
+```
