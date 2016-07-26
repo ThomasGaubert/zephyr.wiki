@@ -71,3 +71,49 @@ payload: {
     ]
 }
 ```
+
+### Notifications (notification)
+
+#### Display notification
+
+>Payload type: [notification](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-notification)
+
+Used to display a notification.
+
+##### Sending
+Sending this payload to the server will result in the server broadcasting the notification to all other clients (including the Zephyr OpenVR overlay) so it can be displayed.
+
+The server will send a notification response in reply.
+
+```
+metadata: {
+    version: 1,
+    type: 'notification',
+    from: 'client',
+    to: ''
+},
+payload: {
+    id: 0,
+    title: 'Test Notification',
+    text: 'This is a test notification.',
+    device: 'Zephyr Client'
+}
+```
+
+##### Receiving
+The server will send this payload after a notification was sent to the server by a client. Note that this includes notifications sent from the same client (filter based on the `from` metadata field).
+
+```
+metadata: {
+    version: 1,
+    type: 'notification',
+    from: 'client',
+    to: ''
+},
+payload: {
+    id: 0,
+    title: 'Test Notification',
+    text: 'This is a test notification.',
+    device: 'Zephyr Client'
+}
+```
