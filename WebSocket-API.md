@@ -23,6 +23,8 @@ Payload responses from the server may be either public or private.
 * **Public payloads** are transmitted on the Socket.IO event as documented, which allows for any and all connected clients to see the contents of the message. 
 * **Private payloads** are transmitted on a Socket.IO event that corresponds to the `from` field in the `metadata` object of the payload.
 
+Note that the word "response" is used loosely as responses may not necessarily be prompted by a payload of the same type sent by the client.
+
 ## Events
 
 Below are the events and payload types covered by the public API. Additional events and their associated payloads are used internally, but use of these is at your own risk as they may change independently of the public API.
