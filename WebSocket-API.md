@@ -8,11 +8,24 @@ Zephyr uses [Socket.IO](http://socket.io) to communicate over WebSockets. It's r
 
 Requests are made over port `3753` on `localhost` or the IP address reported in the main Zephyr window.
 
-## Events
+## Organization
+
+### Events
 
 Zephyr's components are broken up into Socket.IO events (the name of the event is denoted in parentheses). Each event may have several payload types, as outlined below.
 
 Payload types may have different behavior depending if the payload is being sent to or received from the server.
+
+### Visibility
+
+Payload responses from the server may be either public or private. 
+
+* **Public payloads** are transmitted on the Socket.IO event as documented, which allows for any and all connected clients to see the contents of the message. 
+* **Private payloads** are transmitted on a Socket.IO event that corresponds to the `from` field in the `metadata` object of the payload.
+
+## Events
+
+Below are the events and payload types covered by the public API. Additional events and their associated payloads are used internally, but use of these is at your own risk as they may change independently of the public API.
 
 ### Version (version)
 
@@ -20,7 +33,7 @@ Payload types may have different behavior depending if the payload is being sent
 
 > **Payload type:** [version](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#version-version)
 
-> **Visibility:** public (sending), private (receiving)
+> **Response visibility:** private
 
 Used to transmit version information.
 
@@ -80,7 +93,7 @@ payload: {
 
 > **Payload type:** [notification](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-notification)
 
-> **Visibility:** public
+> **Response visibility:** public
 
 Used to display a notification.
 
@@ -126,7 +139,7 @@ payload: {
 
 > **Payload type:** [notification-response](https://github.com/ThomasGaubert/zephyr/wiki/Payloads#notification-response-notification-response)
 
-> **Visibility:** private
+> **Response visibility:** private
 
 Used to inform a client which created a notification of the respective notification's status.
 
